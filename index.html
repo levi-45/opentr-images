@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenTR 1.0.0 — Official Enigma2 Firmware Downloads</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #131b2c;
+    --card: #172136;
+    --border: #263450;
+    --text: #eef3fb;
+    --muted: #93a4c0;
+    --red: #e53935;
+    --blue: #2f81f7;
+    --green: #2ea043;
+    --amber: #d29922;
+    --purple: #8957e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #15213a 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 18px 60px; }
+  .hero {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .banner { width: 100%; max-height: 260px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+  .hero-body { padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.5px; }
+  h1 .tr { color: var(--red); }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat {
+    background: #0f1625;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .stat b { color: var(--text); font-size: 15px; }
+  .features {
+    padding: 0 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .feat {
+    background: rgba(47, 129, 247, 0.12);
+    border: 1px solid rgba(47, 129, 247, 0.3);
+    color: #9ec5ff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(11, 16, 27, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 12px 0 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(38, 52, 80, 0.6);
+  }
+  .search-box {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .search-box:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,129,247,0.2); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill:hover { color: var(--text); border-color: #466091; }
+  .pill.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  .brand-section { margin-top: 26px; }
+  .top-section {
+    margin-top: 18px;
+    background: linear-gradient(180deg, rgba(23, 33, 54, 0.92), rgba(15, 22, 37, 0.92));
+    border: 1px solid rgba(47, 129, 247, 0.35);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .top-section h2 {
+    font-size: 17px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ec5ff;
+    background: rgba(47, 129, 247, 0.16);
+    border: 1px solid rgba(47, 129, 247, 0.35);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .top-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .top-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #101829;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .top-item:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .top-rank {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(47, 129, 247, 0.18);
+    color: #9ec5ff;
+  }
+  .top-rank.r1 { background: rgba(245, 197, 24, 0.22); color: #ffd95e; }
+  .top-rank.r2 { background: rgba(192, 204, 218, 0.20); color: #e2e8f0; }
+  .top-rank.r3 { background: rgba(217, 130, 65, 0.22); color: #f6ad7b; }
+  .top-info { min-width: 0; }
+  .top-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-dl {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8ce99a;
+    background: rgba(46, 160, 67, 0.16);
+    border: 1px solid rgba(46, 160, 67, 0.35);
+    border-radius: 999px;
+    padding: 3px 8px;
+  }
+  .card.card-flash {
+    border-color: var(--red) !important;
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.35);
+  }
+  .brand-section h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand-section h2 .cnt { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: #4c6ea8; transform: translateY(-2px); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .model-name { font-weight: 600; font-size: 15px; }
+  .model-id {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: #0e1524;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .dl-list { display: flex; flex-direction: column; gap: 7px; }
+  .dl-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: filter 0.15s ease;
+  }
+  .dl-btn:hover { filter: brightness(1.15); }
+  .badge-usb { background: rgba(46, 160, 67, 0.22); border-color: rgba(46, 160, 67, 0.55); color: #b7f5c4; }
+  .badge-multi { background: rgba(47, 129, 247, 0.22); border-color: rgba(47, 129, 247, 0.55); color: #c4dcff; }
+  .badge-tar { background: rgba(137, 87, 229, 0.22); border-color: rgba(137, 87, 229, 0.55); color: #dfd0ff; }
+  .badge-rec { background: rgba(210, 153, 34, 0.20); border-color: rgba(210, 153, 34, 0.55); color: #fce3a6; }
+  .badge-other { background: rgba(147, 164, 192, 0.16); border-color: rgba(147, 164, 192, 0.4); color: var(--text); }
+  .dl-meta { display: inline-flex; align-items: center; gap: 8px; }
+  .dl-size { font-family: ui-monospace, monospace; font-size: 12px; opacity: 0.9; }
+  .dl-count {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
+  .footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .footer a { color: #79b8ff; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .empty { text-align: center; padding: 40px; color: var(--muted); display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img class="banner" src="banner.jpg" alt="OpenTR 1.0.0" />
+    <div class="hero-body">
+      <div>
+        <h1>Open<span class="tr">TR</span> 1.0.0 — Firmware Downloads</h1>
+        <p class="subtitle">Fast-boot Enigma2 image based on OpenPLi Wrynose (Python 3.14) &middot; by Levi45</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>63</b> Receivers</div>
+        <div class="stat"><b>81</b> Files (10.1 GB)</div>
+        <div class="stat">Downloads: <b id="total-downloads">&ndash;</b></div>
+        <div class="stat">Build: <b>2027-01-01</b></div>
+      </div>
+    </div>
+    <div class="features">
+      <span class="feat">AGlare FHD Skin</span>
+      <span class="feat">OpenTR Quick Panel (Blue)</span>
+      <span class="feat">5-Column Plugin Grid (Green)</span>
+      <span class="feat">Levi45 Suite + Free VPN (Riseup / VPNGate)</span>
+      <span class="feat">OAWeather + EPGImport</span>
+      <span class="feat">Safe Online Updates</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="q" class="search-box" type="search" placeholder="Search receiver model or brand (e.g. dreamone, sf8008, vuuno4kse, h9combo, dm920)..." />
+    <div class="pills"><button class="pill active" data-brand="all">All Brands (63)</button><button class="pill" data-brand="Dreambox">Dreambox (14)</button><button class="pill" data-brand="Vu+">Vu+ (16)</button><button class="pill" data-brand="Zgemma">Zgemma (12)</button><button class="pill" data-brand="Octagon">Octagon (2)</button><button class="pill" data-brand="GigaBlue">GigaBlue (5)</button><button class="pill" data-brand="Edision">Edision (3)</button><button class="pill" data-brand="AB-COM">AB-COM (2)</button><button class="pill" data-brand="Qviart">Qviart (1)</button><button class="pill" data-brand="Mutant / AX">Mutant / AX (2)</button><button class="pill" data-brand="Xsarius">Xsarius (1)</button><button class="pill" data-brand="Novaler / Maxytec">Novaler / Maxytec (3)</button><button class="pill" data-brand="Galaxy Innovations">Galaxy Innovations (1)</button><button class="pill" data-brand="uClan">uClan (1)</button></div>
+  </div>
+
+  <section id="top-downloads" class="top-section" style="display:none">
+    <h2>Most Downloaded <span class="top-badge">Top 6</span></h2>
+    <div id="top-grid" class="top-grid"></div>
+  </section>
+
+  <div id="sections">
+    <section class="brand-section" data-brand="Dreambox">  <h2>Dreambox <span class="cnt">14 receivers</span></h2>  <div class="grid"><div class="card" id="card-dreamone" data-mid="dreamone" data-name="Dreambox One UltraHD" data-brand="Dreambox" data-search="dreambox dreamone dreambox one ultrahd">  <div class="card-head">    <div class="model-name">Dreambox One UltraHD</div>    <span class="model-id">dreamone</span>  </div>  <div class="dl-list"><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dreamone-20270101.tar.bz2" data-asset="opentr-1.0.0-dreamone-20270101.tar.bz2" data-base="49"><span class="dl-type">Rescue Mode (.tar.bz2)</span><span class="dl-meta"><span class="dl-size">139.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">49</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dreamone-20270101_mmc.zip" data-asset="opentr-1.0.0-dreamone-20270101_mmc.zip" data-base="41"><span class="dl-type">Multiboot (MMC)</span><span class="dl-meta"><span class="dl-size">151.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">41</span></span></span></a></div></div><div class="card" id="card-dreamtwo" data-mid="dreamtwo" data-name="Dreambox Two UltraHD" data-brand="Dreambox" data-search="dreambox dreamtwo dreambox two ultrahd">  <div class="card-head">    <div class="model-name">Dreambox Two UltraHD</div>    <span class="model-id">dreamtwo</span>  </div>  <div class="dl-list"><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dreamtwo-20270101.tar.bz2" data-asset="opentr-1.0.0-dreamtwo-20270101.tar.bz2" data-base="36"><span class="dl-type">Rescue Mode (.tar.bz2)</span><span class="dl-meta"><span class="dl-size">139.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">36</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dreamtwo-20270101_mmc.zip" data-asset="opentr-1.0.0-dreamtwo-20270101_mmc.zip" data-base="32"><span class="dl-type">Multiboot (MMC)</span><span class="dl-meta"><span class="dl-size">151.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">32</span></span></span></a></div></div><div class="card" id="card-dm920" data-mid="dm920" data-name="Dreambox DM920 UltraHD" data-brand="Dreambox" data-search="dreambox dm920 dreambox dm920 ultrahd">  <div class="card-head">    <div class="model-name">Dreambox DM920 UltraHD</div>    <span class="model-id">dm920</span>  </div>  <div class="dl-list"><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm920-20270101.tar.bz2" data-asset="opentr-1.0.0-dm920-20270101.tar.bz2" data-base="49"><span class="dl-type">Rescue Mode (.tar.bz2)</span><span class="dl-meta"><span class="dl-size">106.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">49</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm920-20270101_mmc.zip" data-asset="opentr-1.0.0-dm920-20270101_mmc.zip" data-base="53"><span class="dl-type">Multiboot (MMC)</span><span class="dl-meta"><span class="dl-size">113.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">53</span></span></span></a></div></div><div class="card" id="card-dm900" data-mid="dm900" data-name="Dreambox DM900 UltraHD" data-brand="Dreambox" data-search="dreambox dm900 dreambox dm900 ultrahd">  <div class="card-head">    <div class="model-name">Dreambox DM900 UltraHD</div>    <span class="model-id">dm900</span>  </div>  <div class="dl-list"><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm900-20270101.tar.bz2" data-asset="opentr-1.0.0-dm900-20270101.tar.bz2" data-base="48"><span class="dl-type">Rescue Mode (.tar.bz2)</span><span class="dl-meta"><span class="dl-size">106.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">48</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm900-20270101_mmc.zip" data-asset="opentr-1.0.0-dm900-20270101_mmc.zip" data-base="54"><span class="dl-type">Multiboot (MMC)</span><span class="dl-meta"><span class="dl-size">113.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">54</span></span></span></a></div></div><div class="card" id="card-dm7080" data-mid="dm7080" data-name="Dreambox DM7080 HD" data-brand="Dreambox" data-search="dreambox dm7080 dreambox dm7080 hd">  <div class="card-head">    <div class="model-name">Dreambox DM7080 HD</div>    <span class="model-id">dm7080</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7080-20270101_flash.zip" data-asset="opentr-1.0.0-dm7080-20270101_flash.zip" data-base="21"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">115.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">21</span></span></span></a></div></div><div class="card" id="card-dm820" data-mid="dm820" data-name="Dreambox DM820 HD" data-brand="Dreambox" data-search="dreambox dm820 dreambox dm820 hd">  <div class="card-head">    <div class="model-name">Dreambox DM820 HD</div>    <span class="model-id">dm820</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm820-20270101_flash.zip" data-asset="opentr-1.0.0-dm820-20270101_flash.zip" data-base="14"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">114.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">14</span></span></span></a></div></div><div class="card" id="card-dm520" data-mid="dm520" data-name="Dreambox DM520 / DM525 HD" data-brand="Dreambox" data-search="dreambox dm520 dreambox dm520 / dm525 hd">  <div class="card-head">    <div class="model-name">Dreambox DM520 / DM525 HD</div>    <span class="model-id">dm520</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm520-20270101_flash.zip" data-asset="opentr-1.0.0-dm520-20270101_flash.zip" data-base="10"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">138.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm520-20270101_web.zip" data-asset="opentr-1.0.0-dm520-20270101_web.zip" data-base="32"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">84.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">32</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm520-20270101.rootfs.tar.xz" data-asset="opentr-1.0.0-dm520-20270101.rootfs.tar.xz" data-base="12"><span class="dl-type">Rescue (.tar.xz)</span><span class="dl-meta"><span class="dl-size">84.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">12</span></span></span></a></div></div><div class="card" id="card-dm8000" data-mid="dm8000" data-name="Dreambox DM8000 HD" data-brand="Dreambox" data-search="dreambox dm8000 dreambox dm8000 hd">  <div class="card-head">    <div class="model-name">Dreambox DM8000 HD</div>    <span class="model-id">dm8000</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm8000-20270101_flash.zip" data-asset="opentr-1.0.0-dm8000-20270101_flash.zip" data-base="8"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">129.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm8000-20270101_web.zip" data-asset="opentr-1.0.0-dm8000-20270101_web.zip" data-base="7"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">135.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">7</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm8000-20270101.nfi" data-asset="opentr-1.0.0-dm8000-20270101.nfi" data-base="10"><span class="dl-type">NFI Flash</span><span class="dl-meta"><span class="dl-size">168.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a></div></div><div class="card" id="card-dm7020hdv2" data-mid="dm7020hdv2" data-name="Dreambox DM7020 HD v2" data-brand="Dreambox" data-search="dreambox dm7020hdv2 dreambox dm7020 hd v2">  <div class="card-head">    <div class="model-name">Dreambox DM7020 HD v2</div>    <span class="model-id">dm7020hdv2</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hdv2-20270101_flash.zip" data-asset="opentr-1.0.0-dm7020hdv2-20270101_flash.zip" data-base="3"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">130.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">3</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hdv2-20270101_web.zip" data-asset="opentr-1.0.0-dm7020hdv2-20270101_web.zip" data-base="5"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">133.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hdv2-20270101.nfi" data-asset="opentr-1.0.0-dm7020hdv2-20270101.nfi" data-base="10"><span class="dl-type">NFI Flash</span><span class="dl-meta"><span class="dl-size">171.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a></div></div><div class="card" id="card-dm7020hd" data-mid="dm7020hd" data-name="Dreambox DM7020 HD" data-brand="Dreambox" data-search="dreambox dm7020hd dreambox dm7020 hd">  <div class="card-head">    <div class="model-name">Dreambox DM7020 HD</div>    <span class="model-id">dm7020hd</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hd-20270101_flash.zip" data-asset="opentr-1.0.0-dm7020hd-20270101_flash.zip" data-base="6"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">130.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">6</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hd-20270101_web.zip" data-asset="opentr-1.0.0-dm7020hd-20270101_web.zip" data-base="4"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">133.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">4</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm7020hd-20270101.nfi" data-asset="opentr-1.0.0-dm7020hd-20270101.nfi" data-base="11"><span class="dl-type">NFI Flash</span><span class="dl-meta"><span class="dl-size">172.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">11</span></span></span></a></div></div><div class="card" id="card-dm800sev2" data-mid="dm800sev2" data-name="Dreambox DM800 SE v2" data-brand="Dreambox" data-search="dreambox dm800sev2 dreambox dm800 se v2">  <div class="card-head">    <div class="model-name">Dreambox DM800 SE v2</div>    <span class="model-id">dm800sev2</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm800sev2-20270101_flash.zip" data-asset="opentr-1.0.0-dm800sev2-20270101_flash.zip" data-base="10"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">130.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm800sev2-20270101_web.zip" data-asset="opentr-1.0.0-dm800sev2-20270101_web.zip" data-base="10"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">133.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm800sev2-20270101.nfi" data-asset="opentr-1.0.0-dm800sev2-20270101.nfi" data-base="13"><span class="dl-type">NFI Flash</span><span class="dl-meta"><span class="dl-size">171.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">13</span></span></span></a></div></div><div class="card" id="card-dm800se" data-mid="dm800se" data-name="Dreambox DM800 SE" data-brand="Dreambox" data-search="dreambox dm800se dreambox dm800 se">  <div class="card-head">    <div class="model-name">Dreambox DM800 SE</div>    <span class="model-id">dm800se</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm800se-20270101_flash.zip" data-asset="opentr-1.0.0-dm800se-20270101_flash.zip" data-base="21"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">102.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">21</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm800se-20270101_web.zip" data-asset="opentr-1.0.0-dm800se-20270101_web.zip" data-base="17"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">142.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">17</span></span></span></a></div></div><div class="card" id="card-dm500hdv2" data-mid="dm500hdv2" data-name="Dreambox DM500 HD v2" data-brand="Dreambox" data-search="dreambox dm500hdv2 dreambox dm500 hd v2">  <div class="card-head">    <div class="model-name">Dreambox DM500 HD v2</div>    <span class="model-id">dm500hdv2</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm500hdv2-20270101_flash.zip" data-asset="opentr-1.0.0-dm500hdv2-20270101_flash.zip" data-base="5"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">129.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm500hdv2-20270101_web.zip" data-asset="opentr-1.0.0-dm500hdv2-20270101_web.zip" data-base="5"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">133.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a><a class="dl-btn badge-tar" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm500hdv2-20270101.nfi" data-asset="opentr-1.0.0-dm500hdv2-20270101.nfi" data-base="11"><span class="dl-type">NFI Flash</span><span class="dl-meta"><span class="dl-size">170.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">11</span></span></span></a></div></div><div class="card" id="card-dm500hd" data-mid="dm500hd" data-name="Dreambox DM500 HD" data-brand="Dreambox" data-search="dreambox dm500hd dreambox dm500 hd">  <div class="card-head">    <div class="model-name">Dreambox DM500 HD</div>    <span class="model-id">dm500hd</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm500hd-20270101_flash.zip" data-asset="opentr-1.0.0-dm500hd-20270101_flash.zip" data-base="9"><span class="dl-type">Flash ZIP</span><span class="dl-meta"><span class="dl-size">102.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">9</span></span></span></a><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dm500hd-20270101_web.zip" data-asset="opentr-1.0.0-dm500hd-20270101_web.zip" data-base="8"><span class="dl-type">Web Flash</span><span class="dl-meta"><span class="dl-size">141.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Vu+">  <h2>Vu+ <span class="cnt">16 receivers</span></h2>  <div class="grid"><div class="card" id="card-vuduo4kse" data-mid="vuduo4kse" data-name="Vu+ Duo 4K SE" data-brand="Vu+" data-search="vu+ vuduo4kse vu+ duo 4k se">  <div class="card-head">    <div class="model-name">Vu+ Duo 4K SE</div>    <span class="model-id">vuduo4kse</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuduo4kse-20270101_usb.zip" data-asset="opentr-1.0.0-vuduo4kse-20270101_usb.zip" data-base="94"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">132.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">94</span></span></span></a></div></div><div class="card" id="card-vuduo4k" data-mid="vuduo4k" data-name="Vu+ Duo 4K" data-brand="Vu+" data-search="vu+ vuduo4k vu+ duo 4k">  <div class="card-head">    <div class="model-name">Vu+ Duo 4K</div>    <span class="model-id">vuduo4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuduo4k-20270101_usb.zip" data-asset="opentr-1.0.0-vuduo4k-20270101_usb.zip" data-base="37"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">137.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">37</span></span></span></a></div></div><div class="card" id="card-vuduo4klite" data-mid="vuduo4klite" data-name="Vu+ Duo 4K Lite" data-brand="Vu+" data-search="vu+ vuduo4klite vu+ duo 4k lite">  <div class="card-head">    <div class="model-name">Vu+ Duo 4K Lite</div>    <span class="model-id">vuduo4klite</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuduo4klite-20270101_usb.zip" data-asset="opentr-1.0.0-vuduo4klite-20270101_usb.zip" data-base="28"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">143.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">28</span></span></span></a></div></div><div class="card" id="card-vuuno4kse" data-mid="vuuno4kse" data-name="Vu+ Uno 4K SE" data-brand="Vu+" data-search="vu+ vuuno4kse vu+ uno 4k se">  <div class="card-head">    <div class="model-name">Vu+ Uno 4K SE</div>    <span class="model-id">vuuno4kse</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuuno4kse-20270101_usb.zip" data-asset="opentr-1.0.0-vuuno4kse-20270101_usb.zip" data-base="69"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">129.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">69</span></span></span></a></div></div><div class="card" id="card-vuuno4k" data-mid="vuuno4k" data-name="Vu+ Uno 4K" data-brand="Vu+" data-search="vu+ vuuno4k vu+ uno 4k">  <div class="card-head">    <div class="model-name">Vu+ Uno 4K</div>    <span class="model-id">vuuno4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuuno4k-20270101_usb.zip" data-asset="opentr-1.0.0-vuuno4k-20270101_usb.zip" data-base="8"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">129.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a></div></div><div class="card" id="card-vuultimo4k" data-mid="vuultimo4k" data-name="Vu+ Ultimo 4K" data-brand="Vu+" data-search="vu+ vuultimo4k vu+ ultimo 4k">  <div class="card-head">    <div class="model-name">Vu+ Ultimo 4K</div>    <span class="model-id">vuultimo4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuultimo4k-20270101_usb.zip" data-asset="opentr-1.0.0-vuultimo4k-20270101_usb.zip" data-base="66"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">130.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">66</span></span></span></a></div></div><div class="card" id="card-vusolo4k" data-mid="vusolo4k" data-name="Vu+ Solo 4K" data-brand="Vu+" data-search="vu+ vusolo4k vu+ solo 4k">  <div class="card-head">    <div class="model-name">Vu+ Solo 4K</div>    <span class="model-id">vusolo4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vusolo4k-20270101_usb.zip" data-asset="opentr-1.0.0-vusolo4k-20270101_usb.zip" data-base="43"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">128.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">43</span></span></span></a></div></div><div class="card" id="card-vuzero4k" data-mid="vuzero4k" data-name="Vu+ Zero 4K" data-brand="Vu+" data-search="vu+ vuzero4k vu+ zero 4k">  <div class="card-head">    <div class="model-name">Vu+ Zero 4K</div>    <span class="model-id">vuzero4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuzero4k-20270101_usb.zip" data-asset="opentr-1.0.0-vuzero4k-20270101_usb.zip" data-base="110"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">130.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">110</span></span></span></a></div></div><div class="card" id="card-vuduo2" data-mid="vuduo2" data-name="Vu+ Duo 2" data-brand="Vu+" data-search="vu+ vuduo2 vu+ duo 2">  <div class="card-head">    <div class="model-name">Vu+ Duo 2</div>    <span class="model-id">vuduo2</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuduo2-20270101_usb.zip" data-asset="opentr-1.0.0-vuduo2-20270101_usb.zip" data-base="26"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">143.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">26</span></span></span></a></div></div><div class="card" id="card-vuduo" data-mid="vuduo" data-name="Vu+ Duo" data-brand="Vu+" data-search="vu+ vuduo vu+ duo">  <div class="card-head">    <div class="model-name">Vu+ Duo</div>    <span class="model-id">vuduo</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuduo-20270101_usb.zip" data-asset="opentr-1.0.0-vuduo-20270101_usb.zip" data-base="6"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">132.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">6</span></span></span></a></div></div><div class="card" id="card-vusolo2" data-mid="vusolo2" data-name="Vu+ Solo 2" data-brand="Vu+" data-search="vu+ vusolo2 vu+ solo 2">  <div class="card-head">    <div class="model-name">Vu+ Solo 2</div>    <span class="model-id">vusolo2</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vusolo2-20270101_usb.zip" data-asset="opentr-1.0.0-vusolo2-20270101_usb.zip" data-base="21"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">136.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">21</span></span></span></a></div></div><div class="card" id="card-vusolose" data-mid="vusolose" data-name="Vu+ Solo SE" data-brand="Vu+" data-search="vu+ vusolose vu+ solo se">  <div class="card-head">    <div class="model-name">Vu+ Solo SE</div>    <span class="model-id">vusolose</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vusolose-20270101_usb.zip" data-asset="opentr-1.0.0-vusolose-20270101_usb.zip" data-base="14"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">139.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">14</span></span></span></a></div></div><div class="card" id="card-vusolo" data-mid="vusolo" data-name="Vu+ Solo" data-brand="Vu+" data-search="vu+ vusolo vu+ solo">  <div class="card-head">    <div class="model-name">Vu+ Solo</div>    <span class="model-id">vusolo</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vusolo-20270101_usb.zip" data-asset="opentr-1.0.0-vusolo-20270101_usb.zip" data-base="7"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">132.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">7</span></span></span></a></div></div><div class="card" id="card-vuultimo" data-mid="vuultimo" data-name="Vu+ Ultimo" data-brand="Vu+" data-search="vu+ vuultimo vu+ ultimo">  <div class="card-head">    <div class="model-name">Vu+ Ultimo</div>    <span class="model-id">vuultimo</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuultimo-20270101_usb.zip" data-asset="opentr-1.0.0-vuultimo-20270101_usb.zip" data-base="11"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">134.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">11</span></span></span></a></div></div><div class="card" id="card-vuuno" data-mid="vuuno" data-name="Vu+ Uno" data-brand="Vu+" data-search="vu+ vuuno vu+ uno">  <div class="card-head">    <div class="model-name">Vu+ Uno</div>    <span class="model-id">vuuno</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuuno-20270101_usb.zip" data-asset="opentr-1.0.0-vuuno-20270101_usb.zip" data-base="8"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">134.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a></div></div><div class="card" id="card-vuzero" data-mid="vuzero" data-name="Vu+ Zero" data-brand="Vu+" data-search="vu+ vuzero vu+ zero">  <div class="card-head">    <div class="model-name">Vu+ Zero</div>    <span class="model-id">vuzero</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-vuzero-20270101_usb.zip" data-asset="opentr-1.0.0-vuzero-20270101_usb.zip" data-base="32"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">138.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">32</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Zgemma">  <h2>Zgemma <span class="cnt">12 receivers</span></h2>  <div class="grid"><div class="card" id="card-h17twin" data-mid="h17twin" data-name="Zgemma H17 Twin 4K" data-brand="Zgemma" data-search="zgemma h17twin zgemma h17 twin 4k">  <div class="card-head">    <div class="model-name">Zgemma H17 Twin 4K</div>    <span class="model-id">h17twin</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h17twin-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-h17twin-20270101_multiboot_ofgwrite.zip" data-base="5"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">99.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a></div></div><div class="card" id="card-h17" data-mid="h17" data-name="Zgemma H17 4K" data-brand="Zgemma" data-search="zgemma h17 zgemma h17 4k">  <div class="card-head">    <div class="model-name">Zgemma H17 4K</div>    <span class="model-id">h17</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h17-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-h17-20270101_multiboot_ofgwrite.zip" data-base="12"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">99.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">12</span></span></span></a></div></div><div class="card" id="card-h11" data-mid="h11" data-name="Zgemma H11.S 4K" data-brand="Zgemma" data-search="zgemma h11 zgemma h11.s 4k">  <div class="card-head">    <div class="model-name">Zgemma H11.S 4K</div>    <span class="model-id">h11</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h11-20270101_emmc.zip" data-asset="opentr-1.0.0-h11-20270101_emmc.zip" data-base="17"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">122.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">17</span></span></span></a></div></div><div class="card" id="card-h10" data-mid="h10" data-name="Zgemma H10 4K" data-brand="Zgemma" data-search="zgemma h10 zgemma h10 4k">  <div class="card-head">    <div class="model-name">Zgemma H10 4K</div>    <span class="model-id">h10</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h10-20270101_emmc.zip" data-asset="opentr-1.0.0-h10-20270101_emmc.zip" data-base="5"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">118.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a></div></div><div class="card" id="card-h9combose" data-mid="h9combose" data-name="Zgemma H9 Combo SE 4K" data-brand="Zgemma" data-search="zgemma h9combose zgemma h9 combo se 4k">  <div class="card-head">    <div class="model-name">Zgemma H9 Combo SE 4K</div>    <span class="model-id">h9combose</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h9combose-20270101_emmc.zip" data-asset="opentr-1.0.0-h9combose-20270101_emmc.zip" data-base="7"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">118.4 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">7</span></span></span></a></div></div><div class="card" id="card-h9combo" data-mid="h9combo" data-name="Zgemma H9 Combo 4K" data-brand="Zgemma" data-search="zgemma h9combo zgemma h9 combo 4k">  <div class="card-head">    <div class="model-name">Zgemma H9 Combo 4K</div>    <span class="model-id">h9combo</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h9combo-20270101_emmc.zip" data-asset="opentr-1.0.0-h9combo-20270101_emmc.zip" data-base="36"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">116.7 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">36</span></span></span></a></div></div><div class="card" id="card-h9se" data-mid="h9se" data-name="Zgemma H9 SE 4K" data-brand="Zgemma" data-search="zgemma h9se zgemma h9 se 4k">  <div class="card-head">    <div class="model-name">Zgemma H9 SE 4K</div>    <span class="model-id">h9se</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h9se-20270101_emmc.zip" data-asset="opentr-1.0.0-h9se-20270101_emmc.zip" data-base="4"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">120.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">4</span></span></span></a></div></div><div class="card" id="card-h9" data-mid="h9" data-name="Zgemma H9 4K" data-brand="Zgemma" data-search="zgemma h9 zgemma h9 4k">  <div class="card-head">    <div class="model-name">Zgemma H9 4K</div>    <span class="model-id">h9</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h9-20270101_usb.zip" data-asset="opentr-1.0.0-h9-20270101_usb.zip" data-base="13"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">155.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">13</span></span></span></a></div></div><div class="card" id="card-h8se" data-mid="h8se" data-name="Zgemma H8.2H SE" data-brand="Zgemma" data-search="zgemma h8se zgemma h8.2h se">  <div class="card-head">    <div class="model-name">Zgemma H8.2H SE</div>    <span class="model-id">h8se</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h8se-20270101_usb.zip" data-asset="opentr-1.0.0-h8se-20270101_usb.zip" data-base="5"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">155.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a></div></div><div class="card" id="card-h8" data-mid="h8" data-name="Zgemma H8.2H" data-brand="Zgemma" data-search="zgemma h8 zgemma h8.2h">  <div class="card-head">    <div class="model-name">Zgemma H8.2H</div>    <span class="model-id">h8</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h8-20270101_usb.zip" data-asset="opentr-1.0.0-h8-20270101_usb.zip" data-base="47"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">139.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">47</span></span></span></a></div></div><div class="card" id="card-h7" data-mid="h7" data-name="Zgemma H7 4K" data-brand="Zgemma" data-search="zgemma h7 zgemma h7 4k">  <div class="card-head">    <div class="model-name">Zgemma H7 4K</div>    <span class="model-id">h7</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h7-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-h7-20270101_multiboot_ofgwrite.zip" data-base="17"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">99.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">17</span></span></span></a></div></div><div class="card" id="card-h3" data-mid="h3" data-name="Zgemma H.2H / H.2S / H3.2TC" data-brand="Zgemma" data-search="zgemma h3 zgemma h.2h / h.2s / h3.2tc">  <div class="card-head">    <div class="model-name">Zgemma H.2H / H.2S / H3.2TC</div>    <span class="model-id">h3</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-h3-20270101_usb.zip" data-asset="opentr-1.0.0-h3-20270101_usb.zip" data-base="9"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">129.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">9</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Octagon">  <h2>Octagon <span class="cnt">2 receivers</span></h2>  <div class="grid"><div class="card" id="card-sf8008" data-mid="sf8008" data-name="Octagon SF8008 4K" data-brand="Octagon" data-search="octagon sf8008 octagon sf8008 4k">  <div class="card-head">    <div class="model-name">Octagon SF8008 4K</div>    <span class="model-id">sf8008</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-sf8008-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-sf8008-20270101_multiboot_ofgwrite.zip" data-base="164"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">141.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">164</span></span></span></a></div></div><div class="card" id="card-sf8008m" data-mid="sf8008m" data-name="Octagon SF8008 Mini 4K" data-brand="Octagon" data-search="octagon sf8008m octagon sf8008 mini 4k">  <div class="card-head">    <div class="model-name">Octagon SF8008 Mini 4K</div>    <span class="model-id">sf8008m</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-sf8008m-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-sf8008m-20270101_multiboot_ofgwrite.zip" data-base="8"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">140.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="GigaBlue">  <h2>GigaBlue <span class="cnt">5 receivers</span></h2>  <div class="grid"><div class="card" id="card-gbquad4kpro" data-mid="gbquad4kpro" data-name="GigaBlue UHD Quad 4K Pro" data-brand="GigaBlue" data-search="gigablue gbquad4kpro gigablue uhd quad 4k pro">  <div class="card-head">    <div class="model-name">GigaBlue UHD Quad 4K Pro</div>    <span class="model-id">gbquad4kpro</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-gbquad4kpro-20270101_usb.zip" data-asset="opentr-1.0.0-gbquad4kpro-20270101_usb.zip" data-base="27"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">117.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">27</span></span></span></a></div></div><div class="card" id="card-gbquad4k" data-mid="gbquad4k" data-name="GigaBlue UHD Quad 4K" data-brand="GigaBlue" data-search="gigablue gbquad4k gigablue uhd quad 4k">  <div class="card-head">    <div class="model-name">GigaBlue UHD Quad 4K</div>    <span class="model-id">gbquad4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-gbquad4k-20270101_usb.zip" data-asset="opentr-1.0.0-gbquad4k-20270101_usb.zip" data-base="12"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">112.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">12</span></span></span></a></div></div><div class="card" id="card-gbue4k" data-mid="gbue4k" data-name="GigaBlue UHD UE 4K" data-brand="GigaBlue" data-search="gigablue gbue4k gigablue uhd ue 4k">  <div class="card-head">    <div class="model-name">GigaBlue UHD UE 4K</div>    <span class="model-id">gbue4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-gbue4k-20270101_usb.zip" data-asset="opentr-1.0.0-gbue4k-20270101_usb.zip" data-base="12"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">112.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">12</span></span></span></a></div></div><div class="card" id="card-gbtrio4kpro" data-mid="gbtrio4kpro" data-name="GigaBlue UHD Trio 4K Pro" data-brand="GigaBlue" data-search="gigablue gbtrio4kpro gigablue uhd trio 4k pro">  <div class="card-head">    <div class="model-name">GigaBlue UHD Trio 4K Pro</div>    <span class="model-id">gbtrio4kpro</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-gbtrio4kpro-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-gbtrio4kpro-20270101_multiboot_ofgwrite.zip" data-base="14"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">143.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">14</span></span></span></a></div></div><div class="card" id="card-gbtrio4k" data-mid="gbtrio4k" data-name="GigaBlue UHD Trio 4K" data-brand="GigaBlue" data-search="gigablue gbtrio4k gigablue uhd trio 4k">  <div class="card-head">    <div class="model-name">GigaBlue UHD Trio 4K</div>    <span class="model-id">gbtrio4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-gbtrio4k-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-gbtrio4k-20270101_multiboot_ofgwrite.zip" data-base="13"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">143.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">13</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Edision">  <h2>Edision <span class="cnt">3 receivers</span></h2>  <div class="grid"><div class="card" id="card-osmio4kplus" data-mid="osmio4kplus" data-name="Edision OS mio+ 4K" data-brand="Edision" data-search="edision osmio4kplus edision os mio+ 4k">  <div class="card-head">    <div class="model-name">Edision OS mio+ 4K</div>    <span class="model-id">osmio4kplus</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-osmio4kplus-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-osmio4kplus-20270101_multiboot_ofgwrite.zip" data-base="7"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">94.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">7</span></span></span></a></div></div><div class="card" id="card-osmio4k" data-mid="osmio4k" data-name="Edision OS mio 4K" data-brand="Edision" data-search="edision osmio4k edision os mio 4k">  <div class="card-head">    <div class="model-name">Edision OS mio 4K</div>    <span class="model-id">osmio4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-osmio4k-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-osmio4k-20270101_multiboot_ofgwrite.zip" data-base="6"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">94.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">6</span></span></span></a></div></div><div class="card" id="card-osmini4k" data-mid="osmini4k" data-name="Edision OS mini 4K" data-brand="Edision" data-search="edision osmini4k edision os mini 4k">  <div class="card-head">    <div class="model-name">Edision OS mini 4K</div>    <span class="model-id">osmini4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-osmini4k-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-osmini4k-20270101_multiboot_ofgwrite.zip" data-base="4"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">92.2 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">4</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="AB-COM">  <h2>AB-COM <span class="cnt">2 receivers</span></h2>  <div class="grid"><div class="card" id="card-pulse4k" data-mid="pulse4k" data-name="AB-COM PULSe 4K" data-brand="AB-COM" data-search="ab-com pulse4k ab-com pulse 4k">  <div class="card-head">    <div class="model-name">AB-COM PULSe 4K</div>    <span class="model-id">pulse4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-pulse4k-20270101_emmc.zip" data-asset="opentr-1.0.0-pulse4k-20270101_emmc.zip" data-base="10"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">113.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a></div></div><div class="card" id="card-pulse4kmini" data-mid="pulse4kmini" data-name="AB-COM PULSe 4K Mini" data-brand="AB-COM" data-search="ab-com pulse4kmini ab-com pulse 4k mini">  <div class="card-head">    <div class="model-name">AB-COM PULSe 4K Mini</div>    <span class="model-id">pulse4kmini</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-pulse4kmini-20270101_emmc.zip" data-asset="opentr-1.0.0-pulse4kmini-20270101_emmc.zip" data-base="8"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">113.1 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">8</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Qviart">  <h2>Qviart <span class="cnt">1 receivers</span></h2>  <div class="grid"><div class="card" id="card-dual" data-mid="dual" data-name="Qviart DUAL 4K" data-brand="Qviart" data-search="qviart dual qviart dual 4k">  <div class="card-head">    <div class="model-name">Qviart DUAL 4K</div>    <span class="model-id">dual</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-dual-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-dual-20270101_multiboot_ofgwrite.zip" data-base="10"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">135.0 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">10</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Mutant / AX">  <h2>Mutant / AX <span class="cnt">2 receivers</span></h2>  <div class="grid"><div class="card" id="card-hd60" data-mid="hd60" data-name="Mutant / AX HD60 4K" data-brand="Mutant / AX" data-search="mutant / ax hd60 mutant / ax hd60 4k">  <div class="card-head">    <div class="model-name">Mutant / AX HD60 4K</div>    <span class="model-id">hd60</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-hd60-20270101_emmc.zip" data-asset="opentr-1.0.0-hd60-20270101_emmc.zip" data-base="12"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">111.4 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">12</span></span></span></a></div></div><div class="card" id="card-hd51" data-mid="hd51" data-name="Mutant / AX HD51 4K" data-brand="Mutant / AX" data-search="mutant / ax hd51 mutant / ax hd51 4k">  <div class="card-head">    <div class="model-name">Mutant / AX HD51 4K</div>    <span class="model-id">hd51</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-hd51-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-hd51-20270101_multiboot_ofgwrite.zip" data-base="32"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">100.4 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">32</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Xsarius">  <h2>Xsarius <span class="cnt">1 receivers</span></h2>  <div class="grid"><div class="card" id="card-revo4k" data-mid="revo4k" data-name="Xsarius Revo 4K" data-brand="Xsarius" data-search="xsarius revo4k xsarius revo 4k">  <div class="card-head">    <div class="model-name">Xsarius Revo 4K</div>    <span class="model-id">revo4k</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-revo4k-20270101_usb.zip" data-asset="opentr-1.0.0-revo4k-20270101_usb.zip" data-base="3"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">129.8 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">3</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Novaler / Maxytec">  <h2>Novaler / Maxytec <span class="cnt">3 receivers</span></h2>  <div class="grid"><div class="card" id="card-multiboxpro" data-mid="multiboxpro" data-name="Novaler / Maxytec Multibox 4K PRO" data-brand="Novaler / Maxytec" data-search="novaler / maxytec multiboxpro novaler / maxytec multibox 4k pro">  <div class="card-head">    <div class="model-name">Novaler / Maxytec Multibox 4K PRO</div>    <span class="model-id">multiboxpro</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-multiboxpro-20270101_emmc.zip" data-asset="opentr-1.0.0-multiboxpro-20270101_emmc.zip" data-base="42"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">113.3 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">42</span></span></span></a></div></div><div class="card" id="card-multiboxse" data-mid="multiboxse" data-name="Novaler / Maxytec Multibox 4K SE" data-brand="Novaler / Maxytec" data-search="novaler / maxytec multiboxse novaler / maxytec multibox 4k se">  <div class="card-head">    <div class="model-name">Novaler / Maxytec Multibox 4K SE</div>    <span class="model-id">multiboxse</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-multiboxse-20270101_emmc.zip" data-asset="opentr-1.0.0-multiboxse-20270101_emmc.zip" data-base="21"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">113.4 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">21</span></span></span></a></div></div><div class="card" id="card-multibox" data-mid="multibox" data-name="Novaler / Maxytec Multibox 4K" data-brand="Novaler / Maxytec" data-search="novaler / maxytec multibox novaler / maxytec multibox 4k">  <div class="card-head">    <div class="model-name">Novaler / Maxytec Multibox 4K</div>    <span class="model-id">multibox</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-multibox-20270101_emmc.zip" data-asset="opentr-1.0.0-multibox-20270101_emmc.zip" data-base="19"><span class="dl-type">eMMC / Multiboot</span><span class="dl-meta"><span class="dl-size">111.5 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">19</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="Galaxy Innovations">  <h2>Galaxy Innovations <span class="cnt">1 receivers</span></h2>  <div class="grid"><div class="card" id="card-et1x000" data-mid="et1x000" data-name="GI ET11000 4K" data-brand="Galaxy Innovations" data-search="galaxy innovations et1x000 gi et11000 4k">  <div class="card-head">    <div class="model-name">GI ET11000 4K</div>    <span class="model-id">et1x000</span>  </div>  <div class="dl-list"><a class="dl-btn badge-usb" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-et1x000-20270101_usb.zip" data-asset="opentr-1.0.0-et1x000-20270101_usb.zip" data-base="5"><span class="dl-type">USB Flash</span><span class="dl-meta"><span class="dl-size">112.6 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">5</span></span></span></a></div></div></div></section><section class="brand-section" data-brand="uClan">  <h2>uClan <span class="cnt">1 receivers</span></h2>  <div class="grid"><div class="card" id="card-ustym4kpro" data-mid="ustym4kpro" data-name="uClan Ustym 4K PRO" data-brand="uClan" data-search="uclan ustym4kpro uclan ustym 4k pro">  <div class="card-head">    <div class="model-name">uClan Ustym 4K PRO</div>    <span class="model-id">ustym4kpro</span>  </div>  <div class="dl-list"><a class="dl-btn badge-multi" href="https://github.com/levi-45/opentr-images/releases/download/v1.0.0-20270101/opentr-1.0.0-ustym4kpro-20270101_multiboot_ofgwrite.zip" data-asset="opentr-1.0.0-ustym4kpro-20270101_multiboot_ofgwrite.zip" data-base="37"><span class="dl-type">Multiboot / Online</span><span class="dl-meta"><span class="dl-size">138.9 MB</span><span class="dl-count" title="Total Downloads">&darr; <span class="dl-num">37</span></span></span></a></div></div></div></section>
+  </div>
+  <div id="empty" class="empty">No matching receivers found.</div>
+
+  <div class="footer">
+    <div>OpenTR 1.0.0 &middot; Build 2027-01-01 &middot; Updated 2027-01-01 17:06 UTC</div>
+    <div>
+      <a href="https://satellite-forum.com">satellite-forum.com</a>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const q = document.getElementById('q');
+  const pills = document.querySelectorAll('.pill');
+  const sections = document.querySelectorAll('.brand-section');
+  const empty = document.getElementById('empty');
+  const topSec = document.getElementById('top-downloads');
+  const topGrid = document.getElementById('top-grid');
+  let activeBrand = 'all';
+  let hasTopItems = false;
+
+  function updateTopVisibility() {
+    if (!topSec) return;
+    const isUnfiltered = (activeBrand === 'all' && !q.value.trim());
+    topSec.style.display = (hasTopItems && isUnfiltered) ? '' : 'none';
+  }
+
+  function applyFilter() {
+    const term = q.value.trim().toLowerCase();
+    let visibleCards = 0;
+    sections.forEach(sec => {
+      const brand = sec.getAttribute('data-brand');
+      const brandMatch = (activeBrand === 'all' || brand === activeBrand);
+      let secVisible = 0;
+      sec.querySelectorAll('.card').forEach(card => {
+        const ok = brandMatch && (!term || card.getAttribute('data-search').includes(term));
+        card.style.display = ok ? '' : 'none';
+        if (ok) { secVisible++; visibleCards++; }
+      });
+      sec.style.display = secVisible > 0 ? '' : 'none';
+    });
+    empty.style.display = visibleCards === 0 ? 'block' : 'none';
+    updateTopVisibility();
+  }
+
+  q.addEventListener('input', applyFilter);
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    activeBrand = p.getAttribute('data-brand');
+    applyFilter();
+  }));
+
+  // Live per-file & total download counts from GitHub Releases API (carried over across rebuilds, cached 2 min)
+  const apiUrl = 'https://api.github.com/repos/levi-45/opentr-images/releases/tags/v1.0.0-20270101';
+  const cacheKey = 'opentr_dl_counts_v1.0.0-20270101';
+  const totalEl = document.getElementById('total-downloads');
+  const baseExtraTotal = 17;
+
+  function renderTopDownloaded() {
+    if (!topGrid) return;
+    const rows = [];
+    document.querySelectorAll('.card[data-mid]').forEach(card => {
+      let cardTotal = 0;
+      card.querySelectorAll('.dl-btn[data-asset] .dl-num').forEach(numEl => {
+        cardTotal += parseInt((numEl.textContent || '0').replace(/,/g, ''), 10) || 0;
+      });
+      if (cardTotal > 0) {
+        rows.push({
+          mid: card.getAttribute('data-mid'),
+          name: card.getAttribute('data-name') || card.getAttribute('data-mid'),
+          brand: card.getAttribute('data-brand') || '',
+          count: cardTotal
+        });
+      }
+    });
+    rows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    const top = rows.slice(0, 6);
+    hasTopItems = top.length > 0;
+    topGrid.innerHTML = '';
+    top.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'top-item';
+      const rCls = idx < 3 ? (' r' + (idx + 1)) : '';
+      btn.innerHTML =
+        '<span class="top-left">' +
+          '<span class="top-rank' + rCls + '">#' + (idx + 1) + '</span>' +
+          '<span class="top-info">' +
+            '<div class="top-name"></div>' +
+            '<div class="top-sub"></div>' +
+          '</span>' +
+        '</span>' +
+        '<span class="top-dl">&darr; ' + item.count.toLocaleString() + '</span>';
+      btn.querySelector('.top-name').textContent = item.name;
+      btn.querySelector('.top-sub').textContent = item.brand + ' · ' + item.mid;
+      btn.addEventListener('click', () => {
+        const target = document.getElementById('card-' + item.mid);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('card-flash');
+        void target.offsetWidth;
+        target.classList.add('card-flash');
+        setTimeout(() => target.classList.remove('card-flash'), 1800);
+      });
+      topGrid.appendChild(btn);
+    });
+    updateTopVisibility();
+  }
+
+  function renderCounts(counts) {
+    let total = baseExtraTotal;
+    document.querySelectorAll('.dl-btn[data-asset]').forEach(btn => {
+      const name = btn.getAttribute('data-asset');
+      const base = parseInt(btn.getAttribute('data-base') || '0', 10) || 0;
+      const live = (counts && typeof counts[name] === 'number') ? counts[name] : 0;
+      const n = base + live;
+      total += n;
+      const numEl = btn.querySelector('.dl-num');
+      if (numEl) numEl.textContent = n.toLocaleString();
+    });
+    if (totalEl) totalEl.textContent = total.toLocaleString();
+    renderTopDownloaded();
+  }
+
+  // Render carried-over baseline immediately before API responds
+  renderCounts(null);
+
+  // Optimistically bump displayed count on click
+  document.querySelectorAll('.dl-btn[data-asset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const numEl = btn.querySelector('.dl-num');
+      if (numEl && /^[\d,]+$/.test(numEl.textContent)) {
+        const cur = parseInt(numEl.textContent.replace(/,/g, ''), 10) || 0;
+        numEl.textContent = (cur + 1).toLocaleString();
+      }
+      if (totalEl && /^[\d,]+$/.test(totalEl.textContent)) {
+        const tot = parseInt(totalEl.textContent.replace(/,/g, ''), 10) || 0;
+        totalEl.textContent = (tot + 1).toLocaleString();
+      }
+      renderTopDownloaded();
+    });
+  });
+
+  let cached = null;
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && (Date.now() - obj.ts) < 120000) cached = obj.counts;
+    }
+  } catch (e) {}
+
+  if (cached) {
+    renderCounts(cached);
+  } else {
+    fetch(apiUrl, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !Array.isArray(data.assets)) return;
+        const counts = {};
+        data.assets.forEach(a => { counts[a.name] = a.download_count || 0; });
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), counts })); } catch (e) {}
+        renderCounts(counts);
+      })
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
